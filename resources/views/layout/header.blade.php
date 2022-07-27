@@ -8,17 +8,17 @@
         <div class="main-navigation">
             <button class="menu-toggle"><i class="fa fa-bars"></i> Menu</button>
             <ul class="menu">
-                <li class="menu-item current-menu-item"><a href="index.html">Home</a></li>
-                <li class="menu-item"><a href="sermons.html">Sermons</a></li>
-                <li class="menu-item"><a href="events.html">Events</a></li>
-                <li class="menu-item"><a href="index.html"><img src="images/logo.jpg" alt="images" class="logo"></a></li>
-                <li class="menu-item"><a href="history.html">About Us</a></li>
-                <li class="menu-item"><a href="blogs.html">Blogs</a></li>
+                <li class="menu-item current-menu-item"><a href="{{ route('welcome') }}">Home</a></li>
+                <li class="menu-item"><a href="{{ route('sermon') }}">Sermons</a></li>
+                <li class="menu-item"><a href="{{ route('event') }}">Events</a></li>
+                <li class="menu-item"><a href="{{ route('welcome') }}"><img src="{{ Voyager::Image(setting('site.logo')) }}" alt="{{ setting('site.title') }}" class="logo"></a></li>
+                <li class="menu-item"><a href="{{ route('about') }}">About Us</a></li>
+                <li class="menu-item"><a href="{{ route('blog') }}">Blogs</a></li>
                 <!-- <li class="menu-item"><a href="register.html">Registration</a></li> -->
-                <li class="menu-item"><a href="contact.html">Contact</a></li>
+                <li class="menu-item"><a href="{{ route('contact') }}">Contact</a></li>
             </ul>
         </div>
 
         <div class="mobile-navigation"></div>
     </div>
-</header> 
+</header>

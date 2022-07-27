@@ -1,5 +1,9 @@
 @extends('layout.app')
 @section('title', 'Welcome')
+@section('mtitle', setting('site.title'))
+@section('mdescription', setting('site.description'))
+@section('mimage', Voyager::Image(setting('site.logo')))
+
 @section('content')
 <!-- hero start -->
 <div class="hero">
@@ -47,7 +51,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <img class="img-fluid" src="images/imagehead.jpeg" alt="">
+                    <img class="img-fluid" src="images/image@head.jpeg" alt="">
                 </div>
             </div>
         </div>
@@ -114,8 +118,6 @@
         </div> <!-- .container -->
     </div> <!-- section -->
 </main> <!-- .main-content -->
-
-
 @endsection
 
 {{--  --}}
