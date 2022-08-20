@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.app')
 @section('title', 'page not available')
 
 @section('content')
@@ -14,7 +14,7 @@
                     <h3 class="text-danger">Page not available at moment</h3>
 
                     <div class="text-center">
-                        <a href="{{ route('index') }}" class="btn btn-rounded my-3 btn-dark">Go to home</a>
+                        <a href="{{ route('welcome') }}" class="btn btn-rounded my-3 btn-dark">Go to home</a>
                     </div>
 
                 </div>

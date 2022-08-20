@@ -18,24 +18,40 @@
             </div>
 
             <div class="col-md-5">
+
                 <div class="widget">
                     <h3 class="widget-title">Contact us</h3>
-                    <form action="" class="contact-form">
+                    <form action="{{ route('contact') }}" method="POST" class="contact-form">
                         <div class="row">
+                            @csrf
                             <div class="col-md-6">
                                 <label>Name</label>
-                                <input type="text" placeholder="e.g John Mike">
+                                <input type="text" name="name" placeholder="e.g John Mike">
+                                @if ($errors->has('name'))
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('name') }}</strong>
+                                                </span>
+                                             @endif
                             </div>
                             <div class="col-md-6">
                                 <label>Email</label>
-                                <input type="text" placeholder="you@example.com">
+                                <input type="email" name="email" placeholder="you@example.com">
+                                @if ($errors->has('email'))
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('email') }}</strong>
+                                                </span>
+                                             @endif
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-12">
-                                <textarea cols="20" rows="5" class="form-control textarea" placeholder="Enter your message..."></textarea>
-
+                                <textarea cols="20" name="message" rows="5" class="form-control textarea" placeholder="Enter your message..."></textarea>
+                                @if ($errors->has('message'))
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $errors->first('message') }}</strong>
+                                </span>
+                             @endif
                             </div>
 
                         </div>
@@ -50,7 +66,7 @@
 
         </div> <!-- .row -->
         <div align="center">
-       <p class="colophon">&copy; 2021 AdeOluwatayo. All right reserved</p>
+       <p class="colophon">&copy; 2021 - {{ date('Y') }} Ade Oluwatayo. All right reserved</p>
         </div>
     </div><!-- .container -->
 </footer> <!-- .site-footer -->

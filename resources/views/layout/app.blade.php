@@ -13,6 +13,7 @@
     <title>{{ setting('site.title') }} - @yield('title')</title>
 
     @include('layout.style')
+    
     @yield('style')
 </head>
 <body>

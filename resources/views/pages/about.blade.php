@@ -6,7 +6,7 @@
     </div>
 </div>
 
-<section class="content-section container">
+{{-- <section class="content-section container">
     <div class="mgt-2 mgb-2">
         <h3 class="mgt-2 fs-20 cl-black">THE BEGINNING OF ONA IWA MIMO CHERUBIM AND SERAPHIM CHURCH.</h3>
         <p class="fs-18">
@@ -24,7 +24,7 @@
             The Church's Annual  Hilltop Ascension took off in the year 1946 October, at Kero forest, a quarter of town. The procession to the said area for special prayer was three times before it was spiritually changed to another place, of course, the present one in the year 1952 October.
         </p>
     </div>
-</section>
-
+</section> --}}
+{!! setting('about-us.about_us') !!}
 @endsection
 {{--  --}}

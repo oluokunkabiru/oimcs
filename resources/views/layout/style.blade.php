@@ -6,3 +6,8 @@
 
 		<!-- Loading main css file -->
 		<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        <style>
+            .invalid-feedback{
+                display:block;
+            }
+        </style>

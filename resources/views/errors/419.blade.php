@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.app')
 @section('title', 'page not available')
 
 @section('content')
@@ -15,7 +15,7 @@
                     <p class="text-danger">Go back to the page and refresh to continue</p>
 
                     <div class="text-center">
-                        <a href="{{ route('index') }}" class="btn btn-rounded my-3 btn-dark">Go to back to previous page</a>
+                        <a href="{{ route('welcome') }}" class="btn btn-rounded my-3 btn-dark">Go to back to previous page</a>
                     </div>
 
                 </div>

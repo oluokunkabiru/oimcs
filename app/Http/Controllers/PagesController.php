@@ -2,21 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Contact;
+use App\Models\Event;
+use App\Models\Sermon;
 use Illuminate\Http\Request;
+use TCG\Voyager\Models\Post;
 
 class PagesController extends Controller
 {
     //
 
     public function index() {
-        return view('welcome');
+        $posts = Post::get();
+        $events = Event::latest()->paginate(3);
+        return view('welcome', compact(['posts', 'events']));
     }
     public function aboutUs(){
         return view('pages.about');
     }
 
     public function sermon(){
-        return view('pages.sermon');
+        $sermons = Sermon::latest()->get();
+        return view('pages.sermon', compact(['sermons']));
     }
 
     public function contactUs(){
@@ -24,14 +31,39 @@ class PagesController extends Controller
     }
 
     public function event(){
-        return view('pages.event');
+        $events = Event::latest()->get();
+
+        return view('pages.event', compact(['events']));
+    }
+
+
+    public function eventDetails(Event $event){
+        // return $event;
+        return view('pages.event-details', compact(['event']));
     }
 
     public function blog(){
-        return view('pages.blog');
+        $blogs = Post::latest()->get();
+        return view('pages.blog', compact(['blogs']));
     }
 
     public function blogDetails(){
 
+    }
+
+
+    public function contact(Request $request){
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email',
+            'message' => 'required|min:20|string'
+        ]);
+
+        // $contact = new Contact();
+        // $contact-
+        $contact = Contact::create($request->all());
+        if($contact){
+            return redirect()->route('welcome');
+        }
     }
 }

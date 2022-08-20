@@ -6,20 +6,44 @@
         <h2 class="page-title">Sermons</h2>
     </div>
 </div>
-
+{{--
+    {{ mb_strlen( strip_tags($data->{$row->field}, '<b><i><u>') ) > 200 ? mb_substr(strip_tags($data->{$row->field}, '<b><i><u>'), 0, 200) . ' ...' : strip_tags($data->{$row->field}, '<b><i><u>') }}
+     --}}
 <main class="main-content">
     <div class="fullwidth-block">
         <div class="container">
-            <div class="row">
-                <div class="col-md-7 mx-auto">
-                    <div class="mgb-2">
-                        <h2 class="text-center">sermons</h2>
-                        <h2 class="text-center fs-18">coming soon...</h2>
-                        <p class="text-center fs-16">our developers are currently working on the sermons. we'll notify you when it's available.
-                            <br>Thanks.
-                        </p>
+            <div class="card-deck">
+                @foreach ($sermons as $item)
 
+                <div class="card">
+                    <div class="card-body text-center embed-responsive embed-responsive-21by9">
+                      {{-- <p class="card-text">Some text inside the first card</p> --}}
+
+                      @php
+                        preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user|shorts)\/))([^\?&\"'>]+)/",
+                        $item->video,
+                        $matches);
+
+                        $video = array_reverse($matches);
+                        $video = $video[0];
+                       
+                      @endphp
+                      
+                      <iframe class="embed-responsive-item" style="width:100%"
+                      src="https://www.youtube.com/embed/{{ $video }}">
+                      </iframe>
+
+                      <div class="card-text">
+                          {!! $item->description  !!}
+                      </div>
                     </div>
+                </div>
+                @endforeach
+
+                
+            </div>
+            <div class="row">
+
                 </div>
                 <!-- <div class="content col-md-4">
                     <h2 class="section-title">Sermons</h2>

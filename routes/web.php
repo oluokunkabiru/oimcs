@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PagesController;
+use App\Http\Controllers\Voyagers\VoyagerController;
 use Illuminate\Support\Facades\Route;
 use TCG\Voyager\Facades\Voyager;
 
@@ -23,10 +24,12 @@ Route::get('/event-details/{slug}', [PagesController::class, 'eventDetails'])->n
 Route::get('/sermon', [PagesController::class, 'sermon'])->name('sermon');
 Route::get('/sermon-details/{slug}', [PagesController::class, 'sermon-details']);
 Route::get('/blog', [PagesController::class, 'blog'])->name('blog');
-Route::get('/blog-details/{slug}', [PagesController::class, 'blogDetails']);
-
-
-
+Route::get('/blog-details/{slug}', [PagesController::class, 'blogDetails'])->name('blog-details');
+Route::get('history')->name('history');
+Route::get('contact-us', [PagesController::class, 'contactUs'])->name('contact-us');
+Route::post('contact', [PagesController::class, 'contact'])->name('contact');
 Route::group(['prefix' => 'admin'], function () {
     Voyager::routes();
+    // Route::post('upload', [VoyagerController::class, 'upload'])->name('voyager.upload');
+
 });
